@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Exclusive Deal is Waiting</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      max-width: 880px;
+      width: 100%;
+      padding: 72px 32px 56px;
+      text-align: center;
+    }
+
+    .flag {
+      width: 108px;
+      height: 72px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 0 auto 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+    .flag svg { display: block; width: 100%; height: 100%; }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.2px;
+    }
+
+    .lead {
+      font-size: 20px;
+      line-height: 1.75;
+      color: #555;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+
+    .question {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      flex: 1 1 240px;
+      max-width: 292px;
+      height: 74px;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: filter .15s, transform .1s;
+    }
+    .btn:hover { filter: brightness(0.95); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yes { background: #1e88c7; color: #fff; }
+    .btn-no  { background: #e8e8e8; color: #333; }
+
+    .note { font-size: 17px; color: #999; }
+
+    .msg {
+      display: none;
+      font-size: 18px;
+      color: #555;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="flag" aria-label="South Africa flag">
+      <!-- Bandeira da África do Sul -->
+      <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="600" fill="#002395"/>
+        <rect width="900" height="300" fill="#E03C31"/>
+        <path d="M0 0 L450 300 L0 600 Z" fill="#fff"/>
+        <path d="M0 0 H900 V600 H0 Z M0 0 L450 300 L0 600" fill="none"/>
+        <path d="M0 0 L450 300 H900 M0 600 L450 300" stroke="#fff" stroke-width="200" fill="none"/>
+        <path d="M0 0 L450 300 H900 M0 600 L450 300" stroke="#007749" stroke-width="120" fill="none"/>
+        <path d="M0 100 L300 300 L0 500 Z" fill="#FFB81C"/>
+        <path d="M0 150 L225 300 L0 450 Z" fill="#000"/>
+      </svg>
+    </div>
+
+    <h1>Your Exclusive Deal is Waiting</h1>
+
+    <p class="lead">
+      This limited-time promotion is reserved for South African residents only.
+      Confirm below to unlock your deal.
+    </p>
+
+    <p class="question">Do you live in South Africa?</p>
+
+    <div class="buttons" id="buttons">
+      <button class="btn btn-yes" id="yes">Yes, Show Me</button>
+      <button class="btn btn-no" id="no">No</button>
+    </div>
+
+    <p class="msg" id="msg">Sorry, this offer is only available to South African residents.</p>
+
+    <p class="note">Limited availability. Offer ends soon.</p>
+  </main>
+
+  <script>
+    // Altere para o link da sua oferta
+    const OFFER_URL = "https://example.com";
+
+    document.getElementById("yes").addEventListener("click", () => {
+      window.location.href = OFFER_URL;
+    });
+
+    document.getElementById("no").addEventListener("click", () => {
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
